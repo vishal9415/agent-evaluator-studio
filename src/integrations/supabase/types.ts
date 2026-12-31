@@ -10,49 +10,10 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.18"
+    PostgrestVersion: "17.1"
   }
   public: {
     Tables: {
-      design_partner_reports: {
-        Row: {
-          id: string
-          user_id: string
-          report_kind: string
-          overall_rating: number
-          category: string
-          execution_mode: string
-          notes: string
-          case_results: Json
-          contact_ok: boolean
-          created_at: string
-        }
-        Insert: {
-          id?: string
-          user_id: string
-          report_kind?: string
-          overall_rating: number
-          category: string
-          execution_mode: string
-          notes?: string
-          case_results?: Json
-          contact_ok?: boolean
-          created_at?: string
-        }
-        Update: {
-          id?: string
-          user_id?: string
-          report_kind?: string
-          overall_rating?: number
-          category?: string
-          execution_mode?: string
-          notes?: string
-          case_results?: Json
-          contact_ok?: boolean
-          created_at?: string
-        }
-        Relationships: []
-      }
       evaluations: {
         Row: {
           agent_type: string
@@ -65,13 +26,12 @@ export type Database = {
           model: string
           prompt_id: string | null
           prompt_snapshot: string
-          prompt_version_id: string | null
           scenario_count: number
           status: string
           summary: Json | null
           updated_at: string
-          user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           agent_type: string
           completed_count?: number
@@ -83,12 +43,10 @@ export type Database = {
           model: string
           prompt_id?: string | null
           prompt_snapshot: string
-          prompt_version_id?: string | null
           scenario_count?: number
           status?: string
           summary?: Json | null
           updated_at?: string
-          user_id?: string | null
         }
         Update: {
           agent_type?: string
@@ -101,12 +59,10 @@ export type Database = {
           model?: string
           prompt_id?: string | null
           prompt_snapshot?: string
-          prompt_version_id?: string | null
           scenario_count?: number
           status?: string
           summary?: Json | null
           updated_at?: string
-          user_id?: string | null
         }
         Relationships: [
           {
@@ -114,13 +70,6 @@ export type Database = {
             columns: ["prompt_id"]
             isOneToOne: false
             referencedRelation: "prompts"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "evaluations_prompt_version_id_fkey"
-            columns: ["prompt_version_id"]
-            isOneToOne: false
-            referencedRelation: "prompt_versions"
             referencedColumns: ["id"]
           },
         ]
@@ -135,6 +84,7 @@ export type Database = {
           id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           company?: string | null
@@ -163,16 +113,17 @@ export type Database = {
           error: string | null
           id: string
           name: string
-          results: Json
+          results: NonNullable<Json>
           scenario_count: number
-          scenarios: Json
+          scenarios: NonNullable<Json>
           status: string
           suite: string
           updated_at: string
           user_id: string
-          variant_a: Json
-          variant_b: Json
+          variant_a: NonNullable<Json>
+          variant_b: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           agent_type: string
           completed_count?: number
@@ -180,15 +131,15 @@ export type Database = {
           error?: string | null
           id?: string
           name?: string
-          results?: Json
+          results?: NonNullable<Json>
           scenario_count: number
-          scenarios: Json
+          scenarios: NonNullable<Json>
           status?: string
           suite: string
           updated_at?: string
-          user_id: string
-          variant_a: Json
-          variant_b: Json
+          user_id?: string
+          variant_a: NonNullable<Json>
+          variant_b: NonNullable<Json>
         }
         Update: {
           agent_type?: string
@@ -197,55 +148,17 @@ export type Database = {
           error?: string | null
           id?: string
           name?: string
-          results?: Json
+          results?: NonNullable<Json>
           scenario_count?: number
-          scenarios?: Json
+          scenarios?: NonNullable<Json>
           status?: string
           suite?: string
           updated_at?: string
           user_id?: string
-          variant_a?: Json
-          variant_b?: Json
+          variant_a?: NonNullable<Json>
+          variant_b?: NonNullable<Json>
         }
         Relationships: []
-      }
-      prompt_versions: {
-        Row: {
-          change_note: string | null
-          created_at: string
-          id: string
-          prompt_id: string
-          snapshot: Json
-          user_id: string
-          version_number: number
-        }
-        Insert: {
-          change_note?: string | null
-          created_at?: string
-          id?: string
-          prompt_id: string
-          snapshot: Json
-          user_id: string
-          version_number: number
-        }
-        Update: {
-          change_note?: string | null
-          created_at?: string
-          id?: string
-          prompt_id?: string
-          snapshot?: Json
-          user_id?: string
-          version_number?: number
-        }
-        Relationships: [
-          {
-            foreignKeyName: "prompt_versions_prompt_id_fkey"
-            columns: ["prompt_id"]
-            isOneToOne: false
-            referencedRelation: "prompts"
-            referencedColumns: ["id"]
-          },
-        ]
       }
       prompts: {
         Row: {
@@ -255,12 +168,13 @@ export type Database = {
           id: string
           model: string
           name: string
-          stages: Json
+          stages: NonNullable<Json>
           system_prompt: string
           updated_at: string
           user_id: string | null
-          variables: Json
+          variables: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           agent_type?: string
           begin_message?: string
@@ -268,11 +182,11 @@ export type Database = {
           id?: string
           model?: string
           name?: string
-          stages?: Json
+          stages?: NonNullable<Json>
           system_prompt?: string
           updated_at?: string
           user_id?: string | null
-          variables?: Json
+          variables?: NonNullable<Json>
         }
         Update: {
           agent_type?: string
@@ -281,11 +195,11 @@ export type Database = {
           id?: string
           model?: string
           name?: string
-          stages?: Json
+          stages?: NonNullable<Json>
           system_prompt?: string
           updated_at?: string
           user_id?: string | null
-          variables?: Json
+          variables?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -305,6 +219,7 @@ export type Database = {
           status: string
           user_goal: string
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
           conversation?: Json | null
@@ -345,275 +260,12 @@ export type Database = {
           },
         ]
       }
-      voice_credit_accounts: {
-        Row: {
-          created_at: string
-          user_id: string
-        }
-        Insert: {
-          created_at?: string
-          user_id: string
-        }
-        Update: {
-          created_at?: string
-          user_id?: string
-        }
-        Relationships: []
-      }
-      voice_session_events: {
-        Row: {
-          client_elapsed_ms: number | null
-          created_at: string
-          event_key: string
-          event_type: string
-          id: string
-          measurement_status: string
-          received_at: string
-          session_id: string
-          source: string
-          user_id: string
-        }
-        Insert: {
-          client_elapsed_ms?: number | null
-          created_at?: string
-          event_key: string
-          event_type: string
-          id?: string
-          measurement_status?: string
-          received_at?: string
-          session_id: string
-          source: string
-          user_id: string
-        }
-        Update: {
-          client_elapsed_ms?: number | null
-          created_at?: string
-          event_key?: string
-          event_type?: string
-          id?: string
-          measurement_status?: string
-          received_at?: string
-          session_id?: string
-          source?: string
-          user_id?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "voice_session_events_session_id_fkey"
-            columns: ["session_id"]
-            isOneToOne: false
-            referencedRelation: "voice_sessions"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      voice_sessions: {
-        Row: {
-          connected_at: string | null
-          created_at: string
-          duration_seconds: number | null
-          end_reason: string | null
-          ended_at: string | null
-          id: string
-          model: string
-          prompt_fingerprint: string
-          provider: string
-          provider_call_id: string | null
-          started_at: string
-          status: string
-          updated_at: string
-          user_id: string
-          voice: string
-        }
-        Insert: {
-          connected_at?: string | null
-          created_at?: string
-          duration_seconds?: number | null
-          end_reason?: string | null
-          ended_at?: string | null
-          id?: string
-          model: string
-          prompt_fingerprint: string
-          provider?: string
-          provider_call_id?: string | null
-          started_at?: string
-          status?: string
-          updated_at?: string
-          user_id: string
-          voice: string
-        }
-        Update: {
-          connected_at?: string | null
-          created_at?: string
-          duration_seconds?: number | null
-          end_reason?: string | null
-          ended_at?: string | null
-          id?: string
-          model?: string
-          prompt_fingerprint?: string
-          provider?: string
-          provider_call_id?: string | null
-          started_at?: string
-          status?: string
-          updated_at?: string
-          user_id?: string
-          voice?: string
-        }
-        Relationships: []
-      }
-      voice_usage_ledger: {
-        Row: {
-          actor_user_id: string | null
-          amount_seconds: number
-          created_at: string
-          entry_type: string
-          id: string
-          idempotency_key: string
-          reason: string
-          session_id: string | null
-          user_id: string
-        }
-        Insert: {
-          actor_user_id?: string | null
-          amount_seconds: number
-          created_at?: string
-          entry_type: string
-          id?: string
-          idempotency_key: string
-          reason: string
-          session_id?: string | null
-          user_id: string
-        }
-        Update: {
-          actor_user_id?: string | null
-          amount_seconds?: number
-          created_at?: string
-          entry_type?: string
-          id?: string
-          idempotency_key?: string
-          reason?: string
-          session_id?: string | null
-          user_id?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "voice_usage_ledger_session_id_fkey"
-            columns: ["session_id"]
-            isOneToOne: false
-            referencedRelation: "voice_sessions"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      voice_usage_reservations: {
-        Row: {
-          consumed_seconds: number | null
-          created_at: string
-          finalized_at: string | null
-          id: string
-          idempotency_key: string
-          reserved_seconds: number
-          session_id: string
-          status: string
-          user_id: string
-        }
-        Insert: {
-          consumed_seconds?: number | null
-          created_at?: string
-          finalized_at?: string | null
-          id?: string
-          idempotency_key: string
-          reserved_seconds: number
-          session_id: string
-          status?: string
-          user_id: string
-        }
-        Update: {
-          consumed_seconds?: number | null
-          created_at?: string
-          finalized_at?: string | null
-          id?: string
-          idempotency_key?: string
-          reserved_seconds?: number
-          session_id?: string
-          status?: string
-          user_id?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "voice_usage_reservations_session_id_fkey"
-            columns: ["session_id"]
-            isOneToOne: true
-            referencedRelation: "voice_sessions"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      get_voice_usage_summary: {
-        Args: { p_user_id: string }
-        Returns: {
-          balance_seconds: number
-          granted_seconds: number
-          reserved_seconds: number
-          used_seconds: number
-        }[]
-      }
-      grant_voice_test_seconds: {
-        Args: {
-          p_actor_user_id: string
-          p_amount_seconds: number
-          p_idempotency_key: string
-          p_reason: string
-          p_user_id: string
-        }
-        Returns: {
-          available_seconds: number
-          ledger_id: string
-        }[]
-      }
-      reconcile_voice_test_seconds: {
-        Args: {
-          p_consumed_seconds: number
-          p_idempotency_key: string
-          p_session_id: string
-          p_user_id: string
-        }
-        Returns: {
-          available_seconds: number
-          consumed_seconds: number
-          reservation_id: string
-        }[]
-      }
-      reserve_voice_test_seconds: {
-        Args: {
-          p_idempotency_key: string
-          p_reserved_seconds: number
-          p_session_id: string
-          p_user_id: string
-        }
-        Returns: {
-          available_seconds: number
-          reservation_id: string
-        }[]
-      }
-      save_prompt_version: {
-        Args: {
-          p_change_note?: string
-          p_payload: Json
-          p_prompt_id: string | null
-          p_user_id: string
-        }
-        Returns: {
-          prompt_id: string
-          version_id: string
-          version_number: number
-        }[]
-      }
+      [_ in never]: never
     }
     Enums: {
       [_ in never]: never
