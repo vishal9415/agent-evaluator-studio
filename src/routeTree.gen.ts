@@ -35,26 +35,28 @@ const AuthRoute = AuthRouteImport.update({
   path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthenticatedIntegrationsRoute = AuthenticatedIntegrationsRouteImport.update({
-  id: '/_authenticated/integrations',
-  path: '/integrations',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
 const AuthenticatedGuardrailsRoute = AuthenticatedGuardrailsRouteImport.update({
   id: '/guardrails',
   path: '/guardrails',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedIntegrationsRoute =
+  AuthenticatedIntegrationsRouteImport.update({
+    id: '/integrations',
+    path: '/integrations',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedPlaygroundRoute = AuthenticatedPlaygroundRouteImport.update({
   id: '/playground',
   path: '/playground',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const AuthenticatedVoiceReliabilityRoute = AuthenticatedVoiceReliabilityRouteImport.update({
-  id: '/_authenticated/voice-reliability',
-  path: '/voice-reliability',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
+const AuthenticatedVoiceReliabilityRoute =
+  AuthenticatedVoiceReliabilityRouteImport.update({
+    id: '/voice-reliability',
+    path: '/voice-reliability',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const ApiLocalVoiceStreamRoute = ApiLocalVoiceStreamRouteImport.update({
   id: '/api/local-voice-stream',
   path: '/api/local-voice-stream',
@@ -116,9 +118,29 @@ export interface FileRoutesById {
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/auth' | '/guardrails' | '/integrations' | '/playground' | '/voice-reliability' | '/api/local-voice-stream' | '/api/maya-tts' | '/api/recording-transcribe' | '/api/vapi-webhook'
+  fullPaths:
+    | '/'
+    | '/auth'
+    | '/guardrails'
+    | '/integrations'
+    | '/playground'
+    | '/voice-reliability'
+    | '/api/local-voice-stream'
+    | '/api/maya-tts'
+    | '/api/recording-transcribe'
+    | '/api/vapi-webhook'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/auth' | '/guardrails' | '/integrations' | '/playground' | '/voice-reliability' | '/api/local-voice-stream' | '/api/maya-tts' | '/api/recording-transcribe' | '/api/vapi-webhook'
+  to:
+    | '/'
+    | '/auth'
+    | '/guardrails'
+    | '/integrations'
+    | '/playground'
+    | '/voice-reliability'
+    | '/api/local-voice-stream'
+    | '/api/maya-tts'
+    | '/api/recording-transcribe'
+    | '/api/vapi-webhook'
   id:
     | '__root__'
     | '/'
@@ -167,18 +189,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_authenticated/integrations': {
-      id: '/_authenticated/integrations'
-      path: '/integrations'
-      fullPath: '/integrations'
-      preLoaderRoute: typeof AuthenticatedIntegrationsRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
     '/_authenticated/guardrails': {
       id: '/_authenticated/guardrails'
       path: '/guardrails'
       fullPath: '/guardrails'
       preLoaderRoute: typeof AuthenticatedGuardrailsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/integrations': {
+      id: '/_authenticated/integrations'
+      path: '/integrations'
+      fullPath: '/integrations'
+      preLoaderRoute: typeof AuthenticatedIntegrationsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/playground': {
@@ -227,15 +249,15 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedRouteRouteChildren {
-  AuthenticatedIntegrationsRoute: typeof AuthenticatedIntegrationsRoute
   AuthenticatedGuardrailsRoute: typeof AuthenticatedGuardrailsRoute
+  AuthenticatedIntegrationsRoute: typeof AuthenticatedIntegrationsRoute
   AuthenticatedPlaygroundRoute: typeof AuthenticatedPlaygroundRoute
   AuthenticatedVoiceReliabilityRoute: typeof AuthenticatedVoiceReliabilityRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
-  AuthenticatedIntegrationsRoute: AuthenticatedIntegrationsRoute,
   AuthenticatedGuardrailsRoute: AuthenticatedGuardrailsRoute,
+  AuthenticatedIntegrationsRoute: AuthenticatedIntegrationsRoute,
   AuthenticatedPlaygroundRoute: AuthenticatedPlaygroundRoute,
   AuthenticatedVoiceReliabilityRoute: AuthenticatedVoiceReliabilityRoute,
 }
